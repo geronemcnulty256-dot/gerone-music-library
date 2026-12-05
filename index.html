@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018">
+<meta name="description" content="A personal collection of original songs made with Suno.">
+<title>Gerone — Music Room</title>
+<style>
+:root{color-scheme:dark;--bg:#101018;--panel:#191925;--muted:#a6a6ba;--text:#f6f3ff;--accent:#b9a1ff;--line:#302d40}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#33245a 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1100px;margin:auto;padding:54px 24px 28px}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0}header p{color:var(--muted);max-width:580px;margin:16px 0}
+main{max-width:1100px;margin:auto;padding:10px 24px 70px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 22px;flex-wrap:wrap}
+.count{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+.card{background:linear-gradient(145deg,#211f30,#171721);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 40px #0003}
+.cover{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:13px;background:#282438}
+h2{font-size:1.15rem;margin:14px 0 4px}.meta{color:var(--muted);font-size:.82rem;margin-bottom:13px}
+.player{width:100%;height:80px;border:0;border-radius:12px;background:#0e0e16}
+.actions{display:flex;gap:10px;margin-top:12px}.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border-radius:999px;padding:10px 15px;font-weight:700;font-size:.86rem;background:var(--accent);color:#171222}.btn.secondary{background:#29263a;color:var(--text);border:1px solid #46405c}
+.notice{margin:24px 0 0;padding:15px 18px;border:1px solid #54452b;background:#2b2419;border-radius:14px;color:#ead9b4;font-size:.88rem}
+footer{border-top:1px solid var(--line);max-width:1100px;margin:auto;padding:24px;color:var(--muted);font-size:.82rem}
+@media(max-width:560px){header{padding-top:38px}.card{padding:13px}}
+</style></head>
+<body>
+<header><div class="eyebrow">Independent music collection</div><h1>Welcome to<br>my Music Room.</h1><p>A home for the songs I’ve been creating. Pick a track, press play, and enjoy the collection.</p></header>
+<main><div class="toolbar"><strong>Liked tracks</strong><span class="count">6 tracks · Suno collection</span></div><section class="grid" id="tracks"></section>
+<div class="notice"><strong>Listening note:</strong> These tracks are currently marked private in Suno. The embedded players may not play for visitors until each song is made public in Suno. Use “Open in Suno” to visit the original track.</div></main>
+<footer>Music and artwork are served by Suno. This fan-made listening page is not affiliated with Suno.</footer>
+<script>
+const songs=[
+["Just for a Little While","ce5aa26b-3176-4e3a-aa2d-33057290d7fc","3:22"],
+["Almost Mine","6c3ac661-d3ec-4b18-82de-15f2bdda3a49","3:29"],
+["When the Morning Comes Around — Version 1","c6b09e56-ad5f-411d-8714-03214a0703de","3:45"],
+["When the Morning Comes Around — Version 2","9868af53-0fec-4def-bfe4-8be549f0645c","3:39"],
+["In Yesterday","fa805e43-98c9-499b-9eb4-78d5c14125cd","4:02"],
+["That Afternoon","a206c4b1-0901-4a27-8d87-15099c2413ce","3:44"]
+];
+const root=document.getElementById("tracks");
+songs.forEach(([title,id,duration],i)=>{
+ const card=document.createElement("article");card.className="card";
+ const img=document.createElement("img");img.className="cover";img.alt="Cover art for "+title;img.loading="lazy";img.src="https://cdn1.suno.ai/image_large_"+id+".jpeg";
+ const h=document.createElement("h2");h.textContent=title;
+ const meta=document.createElement("div");meta.className="meta";meta.textContent="Track "+String(i+1).padStart(2,"0")+" · "+duration;
+ const frame=document.createElement("iframe");frame.className="player";frame.title="Suno player: "+title;frame.loading="lazy";frame.allow="autoplay; encrypted-media";frame.src="https://suno.com/embed/"+id;
+ const actions=document.createElement("div");actions.className="actions";
+ const link=document.createElement("a");link.className="btn";link.href="https://suno.com/song/"+id;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open in Suno";
+ actions.append(link);card.append(img,h,meta,frame,actions);root.append(card);
+});
+</script></body></html>
